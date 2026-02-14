@@ -1,6 +1,6 @@
 # nasa-power-of-ten
 
-An [Agent Skill](https://agentskills.io) that enforces **NASA JPL's "Power of Ten"** rules for writing safety-critical software.
+An [Agent Skill](https://agentskills.io) that enforces **NASA JPL's "Power of Ten"** rules for writing safety-critical C code.
 
 Based on the paper by **Gerard J. Holzmann** (NASA/JPL Laboratory for Reliable Software) — the same coding standard used for spacecraft flight software, nuclear systems, and aviation controls.
 
@@ -21,11 +21,41 @@ Based on the paper by **Gerard J. Holzmann** (NASA/JPL Laboratory for Reliable S
 
 ## Install
 
+### Any agent (via npx)
+
 ```bash
-npx skills add user/nasa-power-of-ten
+npx skills add juan-cobos/nasa-power-of-ten
 ```
 
-Works with any agent that supports the [Agent Skills](https://agentskills.io) open standard — Claude Code, GitHub Copilot, Cursor, Windsurf, Codex, and others.
+### Claude Code
+
+```bash
+claude plugin add juan-cobos/nasa-power-of-ten
+```
+
+Or via the marketplace — see [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json).
+
+### Codex
+
+See [`.codex/INSTALL.md`](.codex/INSTALL.md).
+
+```bash
+git clone https://github.com/juan-cobos/nasa-power-of-ten.git ~/.codex/nasa-power-of-ten
+ln -s ~/.codex/nasa-power-of-ten/skills/nasa-power-of-ten ~/.agents/skills/nasa-power-of-ten
+```
+
+### OpenCode
+
+See [`.opencode/INSTALL.md`](.opencode/INSTALL.md).
+
+```bash
+git clone https://github.com/juan-cobos/nasa-power-of-ten.git ~/.config/opencode/nasa-power-of-ten
+ln -s ~/.config/opencode/nasa-power-of-ten/skills/nasa-power-of-ten ~/.config/opencode/skills/nasa-power-of-ten
+```
+
+### Other agents
+
+Clone the repo and symlink `skills/nasa-power-of-ten` into your agent's skill discovery directory.
 
 ## Usage
 
@@ -35,7 +65,7 @@ Works with any agent that supports the [Agent Skills](https://agentskills.io) op
 /nasa-power-of-ten src/
 ```
 
-The agent reads every `.c`, `.cpp`, `.h`, and `.hpp` file, checks all 10 rules, and produces a violation report with exact fixes.
+The agent reads every `.c` and `.h` file, checks all 10 rules, and produces a violation report with exact fixes.
 
 ### Write compliant code
 
@@ -43,7 +73,7 @@ The agent reads every `.c`, `.cpp`, `.h`, and `.hpp` file, checks all 10 rules, 
 /nasa-power-of-ten
 ```
 
-When invoked without arguments during code generation, the agent enforces all 10 rules on any C/C++ code it writes.
+When invoked without arguments during code generation, the agent enforces all 10 rules on any C code it writes.
 
 ### Example audit output
 

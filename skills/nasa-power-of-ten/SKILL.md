@@ -1,6 +1,6 @@
 ---
 name: nasa-power-of-ten
-description: "Enforce strict coding discipline on any C or C++ code. Use whenever writing, reviewing, or auditing C/C++ code. Applies NASA JPL's Power of Ten rules as a general-purpose quality bar: no recursion, bounded loops, no dynamic allocation after init, short functions, mandatory assertions, checked return values, restricted preprocessor and pointers, and zero compiler/static-analysis warnings."
+description: "Enforce strict coding discipline on C code. Use whenever writing, reviewing, or auditing C code. Applies NASA JPL's Power of Ten rules as a general-purpose quality bar: no recursion, bounded loops, no dynamic allocation after init, short functions, mandatory assertions, checked return values, restricted preprocessor and pointers, and zero compiler/static-analysis warnings."
 ---
 
 # NASA Power of Ten
@@ -96,7 +96,7 @@ int process_data(const uint8_t *buf, size_t len) {
 
 When auditing existing code:
 
-1. Read every `.c`, `.cpp`, `.h`, and `.hpp` file in scope.
+1. Read every `.c` and `.h` file in scope.
 2. Check each rule. For every violation report: rule number, file, line, description, and the exact fix.
 3. Output a summary table:
 
@@ -126,7 +126,7 @@ FAIL Rule 7 — src/io.c:42 — write() return value unchecked
 
 ## Generation Mode
 
-When writing new C/C++ code, enforce every rule. Verify mentally before producing output:
+When writing new C code, enforce every rule. Verify before producing output:
 
 - [ ] No recursion, goto, setjmp, longjmp
 - [ ] Every loop has a provable bound

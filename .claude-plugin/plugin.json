@@ -1,0 +1,12 @@
+{
+  "name": "nasa-power-of-ten",
+  "description": "Enforce NASA JPL's Power of Ten rules on C code — no recursion, bounded loops, no dynamic allocation after init, short functions, mandatory assertions, checked return values, restricted preprocessor/pointers, zero warnings",
+  "version": "1.0.0",
+  "author": {
+    "name": "juan-cobos"
+  },
+  "homepage": "https://github.com/juan-cobos/nasa-power-of-ten",
+  "repository": "https://github.com/juan-cobos/nasa-power-of-ten",
+  "license": "MIT",
+  "keywords": ["c", "cpp", "safety-critical", "nasa", "jpl", "coding-standards", "static-analysis", "power-of-ten"]
+}
